@@ -46,6 +46,9 @@ h1,h2,.fredoka{font-family:Fredoka,sans-serif;font-weight:600;color:#3E4A39}
 .pastille small{font-size:12px}
 .pastille strong{font-family:Fredoka,sans-serif;font-size:22px;font-weight:600}
 .pastille span{font-size:13px}
+.outils-hero{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn-outil{font:500 14px/1 Outfit,sans-serif;min-height:44px;padding:0 18px;border:1px dashed #A9B5A0;border-radius:999px;background:rgba(251,247,239,.92);color:#3F4A3A}
+.btn-outil:hover{background:#FFFFFF;border-style:solid}
 .baguette{height:12px;background:#D2AE84}
 .soubassement{background:#A9B5A0;padding:14px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .soubassement div{height:46px;border:2px solid #97A48E;border-radius:6px}
@@ -98,6 +101,16 @@ h1,h2,.fredoka{font-family:Fredoka,sans-serif;font-weight:600;color:#3E4A39}
 .cat{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#4A4640}
 .ico{width:48px;height:48px;border-radius:50%;background:#FFFFFF;color:#5E6B57;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .carte.is-res .ico{opacity:.55}
+.visuel{position:relative;height:190px;border-radius:20px;background:#FFFFFF;padding:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(210,174,132,.35)}
+.visuel img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+.carte.is-res .visuel img{filter:saturate(.6);opacity:.75}
+.visuel-vide{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;border:2px dashed #DCD3C4;border-radius:14px;color:#8C857B;font-size:13px;text-align:center}
+.visuel-vide svg{width:34px;height:34px;opacity:.7}
+.btn-photo{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;font:500 13px/1 Outfit,sans-serif;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(251,247,239,.95);color:#3F4A3A;box-shadow:0 2px 8px rgba(47,58,43,.15)}
+.btn-photo:hover{background:#FFFFFF}
+.apercu-photo{display:flex;align-items:center;gap:12px;font-size:13px;color:#5C574F}
+.apercu-photo img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6DED1}
+.fld input[type=file]{padding:9px 12px;font-size:14px}
 .badge{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#5E6B57;color:#FFFFFF}
 .carte-corps{display:flex;flex-direction:column;gap:6px;flex:1}
 .nom{font-family:Fredoka,sans-serif;font-size:22px;font-weight:500;line-height:1.2;overflow-wrap:anywhere}
@@ -173,20 +186,26 @@ dialog::backdrop{background:rgba(47,45,42,.45)}
 <p class="surprise"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="3.5"/></svg>Son prénom ? Surprise jusqu’au jour J…</p>
 </div>
 
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px">
 <div class="echo-bloc">
 <figure class="echo-cadre">
 <div class="echo-passe">
-<!-- Déposez votre photo dans le dossier du site sous le nom « echographie.jpg » : elle s'affichera ici. -->
-<img class="echo-photo" src="echographie.jpg" alt="Échographie de bébé" onerror="this.hidden=true;document.getElementById('echo-vide').hidden=false">
-<div id="echo-vide" class="echo-vide" hidden>
+<!-- La photo se change depuis l'espace maman. À défaut, un fichier « echographie.jpg » déposé à côté du site est utilisé. -->
+<img id="echo-photo" class="echo-photo" alt="Échographie de bébé" hidden>
+<div id="echo-vide" class="echo-vide">
 <svg aria-hidden="true" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#7D8A76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>
-<strong>Votre échographie ici</strong>
-<span>Format paysage conseillé</span>
+<strong id="echo-vide-titre">Première photo à venir</strong>
+<span id="echo-vide-sous" hidden>Format paysage conseillé</span>
 </div>
 <figcaption class="echo-legende">Notre toute première photo</figcaption>
 </div>
 </figure>
-<div class="pastille"><small>Arrivée prévue</small><strong>[mois]</strong><span>[année]</span></div>
+<div id="pastille" class="pastille" hidden><small>Arrivée prévue</small><strong id="pastille-mois"></strong><span id="pastille-annee"></span></div>
+</div>
+<div id="outils-hero" class="outils-hero" hidden>
+<button type="button" class="btn-outil" data-action="echo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="btn-echo-texte">Ajouter l’échographie</span></button>
+<button type="button" class="btn-outil" data-action="date"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Modifier la date d’arrivée</button>
+</div>
 </div>
 </div>
 
@@ -216,6 +235,9 @@ dialog::backdrop{background:rgba(47,45,42,.45)}
 <label class="fld">Catégorie<select name="categorie"></select></label>
 <label class="fld large">Lien vers le produit<input name="lien" inputmode="url" placeholder="https://…"></label>
 <label class="fld">Précision<input name="note" maxlength="300" placeholder="Taille, coloris…"></label>
+<label class="fld large">Photo du produit (depuis votre téléphone ou ordinateur)<input name="photo" type="file" accept="image/*"></label>
+<label class="fld">… ou lien de l’image<input name="image" inputmode="url" placeholder="https://…/image.jpg"></label>
+<div id="apercu-ajout" class="apercu-photo plein" hidden><img alt=""><span>Photo prête à être ajoutée</span></div>
 <button type="submit" class="btn">Ajouter</button>
 <p id="msg-ajout" class="msg plein" aria-live="polite"></p>
 </form>
@@ -288,6 +310,25 @@ dialog::backdrop{background:rgba(47,45,42,.45)}
 </dialog>
 
 <div id="toast" class="toast" role="status" hidden></div>
+<input id="photo-carte" type="file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+<input id="photo-echo" type="file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+
+<!-- ============ Date d'arrivée (maman) ============ -->
+<dialog id="dialogue-date" aria-labelledby="titre-date">
+<form id="form-date" class="dialog-int">
+<h2 id="titre-date">Date d’arrivée prévue</h2>
+<p style="margin:0;font-size:14px;color:#5C574F">Elle s’affiche dans la pastille ronde, sur le cadre de l’échographie.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<label class="fld">Mois<select name="mois"><option value="">—</option><option>Janvier</option><option>Février</option><option>Mars</option><option>Avril</option><option>Mai</option><option>Juin</option><option>Juillet</option><option>Août</option><option>Septembre</option><option>Octobre</option><option>Novembre</option><option>Décembre</option></select></label>
+<label class="fld">Année<input name="annee" inputmode="numeric" maxlength="4" placeholder="2027"></label>
+</div>
+<p id="msg-date" class="msg err" aria-live="polite"></p>
+<div class="dialog-actions">
+<button type="button" class="btn btn-clair" id="annuler-date">Annuler</button>
+<button type="submit" class="btn">Enregistrer</button>
+</div>
+</form>
+</dialog>
 
 <script>
 /* =====================================================================
@@ -311,6 +352,46 @@ const SVG = inner => '<svg aria-hidden="true" width="24" height="24" viewBox="0 
 const COCHE = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
 const CROIX = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const TEINTES = ['t1', 't2', 't3'];
+const IMAGE_VIDE = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>';
+const APPAREIL = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const BUCKET = 'photos';
+
+/* Réduit la photo (1000 px max, JPEG) avant l'envoi, pour qu'elle charge vite et prenne peu de place. */
+async function preparerPhoto(fichier) {
+  if (!fichier || !fichier.type || !fichier.type.startsWith('image/')) throw new Error('Ce fichier n’est pas une image.');
+  if (fichier.size > 15 * 1024 * 1024) throw new Error('Image trop lourde (15 Mo maximum).');
+  try {
+    const bitmap = await createImageBitmap(fichier);
+    const echelle = Math.min(1, 1000 / Math.max(bitmap.width, bitmap.height));
+    const toile = document.createElement('canvas');
+    toile.width = Math.round(bitmap.width * echelle);
+    toile.height = Math.round(bitmap.height * echelle);
+    const ctx = toile.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, toile.width, toile.height);
+    ctx.drawImage(bitmap, 0, 0, toile.width, toile.height);
+    const blob = await new Promise(ok => toile.toBlob(ok, 'image/jpeg', 0.85));
+    if (blob) return blob;
+  } catch (e) { console.warn('Réduction impossible, envoi de l’original', e); }
+  if (fichier.size > 5 * 1024 * 1024) throw new Error('Image trop lourde (5 Mo maximum).');
+  return fichier;
+}
+async function envoyerPhoto(fichier, dossier) {
+  const blob = await preparerPhoto(fichier);
+  const chemin = (dossier || 'envies') + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+  const { error } = await sb.storage.from(BUCKET).upload(chemin, blob, { contentType: blob.type || 'image/jpeg', upsert: false });
+  if (error) throw error;
+  return sb.storage.from(BUCKET).getPublicUrl(chemin).data.publicUrl;
+}
+function cheminStockage(url) {
+  const marque = '/storage/v1/object/public/' + BUCKET + '/';
+  const i = url ? url.indexOf(marque) : -1;
+  return i >= 0 ? decodeURIComponent(url.slice(i + marque.length)) : null;
+}
+async function supprimerPhoto(url) {
+  const chemin = cheminStockage(url);
+  if (chemin && sb) { try { await sb.storage.from(BUCKET).remove([chemin]); } catch (e) { console.warn(e); } }
+}
 const CLE_RESA = 'liste-naissance-mes-reservations';
 
 const $ = id => document.getElementById(id);
@@ -318,7 +399,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const configOk = /^https:\/\//.test(SUPABASE_URL) && !SUPABASE_CLE.startsWith('COLLER');
 const sb = (configOk && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_CLE) : null;
 
-const etat = { envies: [], adresse: null, session: null, vue: 'maman', filtre: 'Tout', modifAdresse: false, chargee: false, erreur: '' };
+const etat = { envies: [], adresse: null, reglages: null, session: null, vue: 'maman', filtre: 'Tout', modifAdresse: false, chargee: false, erreur: '' };
 
 function mesResa() { try { return JSON.parse(localStorage.getItem(CLE_RESA) || '[]'); } catch (e) { return []; } }
 function enregistrerMesResa(liste) { try { localStorage.setItem(CLE_RESA, JSON.stringify(liste)); } catch (e) {} }
@@ -356,10 +437,12 @@ async function charger() {
     render();
     return;
   }
-  const [envies, adresse] = await Promise.all([
+  const [envies, adresse, reglages] = await Promise.all([
     sb.from('envies').select('*').order('cree_le', { ascending: true }),
-    sb.from('adresse').select('*').eq('id', 1).maybeSingle()
+    sb.from('adresse').select('*').eq('id', 1).maybeSingle(),
+    sb.from('reglages').select('*').eq('id', 1).maybeSingle()
   ]);
+  if (!reglages.error) etat.reglages = reglages.data;
   etat.chargee = true;
   if (envies.error) {
     console.error(envies.error);
@@ -419,9 +502,15 @@ function render() {
     } else if (mine.includes(w.id) && !apercu()) {
       actions = '<button type="button" class="btn btn-clair" data-action="annuler" data-id="' + w.id + '">Annuler ma réservation</button>';
     }
+    const image = lienSur(w.image);
+    const vide = '<div class="visuel-vide">' + IMAGE_VIDE + '<span>' + (vueMaman() ? 'Pas encore de photo' : 'Photo à venir') + '</span></div>';
+    const visuel = '<div class="visuel">' +
+      (image ? '<img src="' + esc(image) + '" alt="' + esc(w.nom) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.vide" data-vide="' + esc(vide) + '">' : vide) +
+      (vueMaman() ? '<button type="button" class="btn-photo" data-action="photo" data-id="' + w.id + '">' + APPAREIL + (image ? 'Changer' : 'Ajouter une photo') + '</button>' : '') +
+      '</div>';
     return '<li class="carte ' + TEINTES[i % 3] + (w.reserve ? ' is-res' : '') + '">' +
       '<div class="carte-haut"><div class="cat"><span class="ico">' + SVG(ICONES[w.categorie] || ICONES['Équipement']) + '</span><span>' + esc(w.categorie) + '</span></div>' +
-      (w.reserve ? '<span class="badge">' + COCHE + 'Offert</span>' : '') + '</div>' +
+      (w.reserve ? '<span class="badge">' + COCHE + 'Offert</span>' : '') + '</div>' + visuel +
       '<div class="carte-corps"><span class="nom">' + esc(w.nom) + '</span>' +
       (w.note ? '<span class="note">' + esc(w.note) + '</span>' : '') +
       (lien ? '<a href="' + esc(lien) + '" target="_blank" rel="noopener noreferrer">Voir le produit</a>' : '') + '</div>' +
@@ -430,6 +519,41 @@ function render() {
   }).join('');
 
   renderAdresse();
+  renderHero();
+}
+
+/* ---------- Bandeau du haut : échographie et date d'arrivée ---------- */
+let sourcesEcho = [];
+function essayerEcho(liste) {
+  const img = $('echo-photo');
+  sourcesEcho = liste.slice();
+  const suivante = () => {
+    const src = sourcesEcho.shift();
+    if (!src) { img.hidden = true; $('echo-vide').hidden = false; img.removeAttribute('src'); return; }
+    img.onload = () => { img.hidden = false; $('echo-vide').hidden = true; };
+    img.onerror = suivante;
+    img.src = src;
+  };
+  suivante();
+}
+function renderHero() {
+  const r = etat.reglages || {};
+  const echo = lienSur(r.echographie);
+  const cle = echo || 'fichier';
+  const img = $('echo-photo');
+  if (img.dataset.cle !== cle) { img.dataset.cle = cle; essayerEcho(echo ? [echo, 'echographie.jpg'] : ['echographie.jpg']); }
+  $('echo-vide-titre').textContent = vueMaman() ? 'Votre échographie ici' : 'Première photo à venir';
+  $('echo-vide-sous').hidden = !vueMaman();
+  const aDate = !!(r.mois || r.annee);
+  $('pastille').hidden = !(aDate || vueMaman());
+  $('pastille-mois').textContent = r.mois || (vueMaman() ? '[mois]' : '');
+  $('pastille-annee').textContent = r.annee || (vueMaman() ? '[année]' : '');
+  $('outils-hero').hidden = !vueMaman();
+  $('btn-echo-texte').textContent = echo ? 'Changer l’échographie' : 'Ajouter l’échographie';
+}
+async function enregistrerReglages(champs) {
+  const { error } = await sb.from('reglages').upsert(Object.assign({ id: 1, maj_le: new Date().toISOString() }, champs));
+  if (error) throw error;
 }
 
 function lignesAdresse(a) {
@@ -514,11 +638,33 @@ document.addEventListener('click', async ev => {
     await charger();
     return;
   }
+  if (action === 'echo' && estMaman()) {
+    $('photo-echo').value = '';
+    $('photo-echo').click();
+    return;
+  }
+  if (action === 'date' && estMaman()) {
+    const r = etat.reglages || {};
+    const fd = $('form-date');
+    fd.elements.mois.value = r.mois || '';
+    fd.elements.annee.value = r.annee || '';
+    $('msg-date').textContent = '';
+    $('dialogue-date').showModal();
+    return;
+  }
+  if (action === 'photo' && estMaman()) {
+    const champ = $('photo-carte');
+    champ.dataset.id = id;
+    champ.value = '';
+    champ.click();
+    return;
+  }
   if (action === 'supprimer' && estMaman()) {
     if (!confirm('Supprimer « ' + (envie ? envie.nom : 'cette envie') + ' » de la liste ?')) return;
     b.disabled = true;
     const { error } = await sb.from('envies').delete().eq('id', id);
     if (error) { console.error(error); toast('La suppression n’a pas fonctionné.'); }
+    else if (envie) await supprimerPhoto(envie.image);
     await charger();
     return;
   }
@@ -528,6 +674,71 @@ document.addEventListener('click', async ev => {
     if (error) { console.error(error); toast('La modification n’a pas fonctionné.'); }
     await charger();
   }
+});
+
+$('photo-carte').addEventListener('change', async ev => {
+  const fichier = ev.target.files && ev.target.files[0];
+  const id = Number(ev.target.dataset.id);
+  if (!fichier || !id || !sb) return;
+  const envie = etat.envies.find(w => w.id === id);
+  toast('Envoi de la photo…');
+  try {
+    const url = await envoyerPhoto(fichier);
+    const { error } = await sb.from('envies').update({ image: url }).eq('id', id);
+    if (error) throw error;
+    if (envie && envie.image && envie.image !== url) await supprimerPhoto(envie.image);
+    toast('Photo ajoutée ✓');
+  } catch (e) {
+    console.error(e);
+    toast(e && e.message && !e.statusCode ? e.message : 'La photo n’a pas pu être envoyée. Réessayez.');
+  }
+  await charger();
+});
+
+$('photo-echo').addEventListener('change', async ev => {
+  const fichier = ev.target.files && ev.target.files[0];
+  if (!fichier || !sb) return;
+  const ancienne = etat.reglages && etat.reglages.echographie;
+  toast('Envoi de l’échographie…');
+  try {
+    const url = await envoyerPhoto(fichier, 'echographie');
+    await enregistrerReglages({ echographie: url });
+    if (ancienne && ancienne !== url) await supprimerPhoto(ancienne);
+    toast('Échographie ajoutée ✓');
+  } catch (e) {
+    console.error(e);
+    toast(e && e.message && !e.statusCode ? e.message : 'L’échographie n’a pas pu être envoyée. Réessayez.');
+  }
+  await charger();
+});
+
+$('annuler-date').addEventListener('click', () => $('dialogue-date').close());
+$('form-date').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const mois = ev.target.elements.mois.value || null;
+  const annee = ev.target.elements.annee.value.trim() || null;
+  if (annee && !/^\d{4}$/.test(annee)) { $('msg-date').textContent = 'L’année doit avoir 4 chiffres, par exemple 2027.'; return; }
+  const bouton = ev.target.querySelector('button[type="submit"]');
+  bouton.disabled = true;
+  try {
+    await enregistrerReglages({ mois: mois, annee: annee });
+    $('dialogue-date').close();
+    toast('Date d’arrivée enregistrée ✓');
+    await charger();
+  } catch (e) {
+    console.error(e);
+    $('msg-date').textContent = 'La date n’a pas pu être enregistrée. Êtes-vous toujours connectée ?';
+  }
+  bouton.disabled = false;
+});
+
+$('form-ajout').elements.photo.addEventListener('change', ev => {
+  const f = ev.target.files && ev.target.files[0];
+  const zone = $('apercu-ajout');
+  const img = zone.querySelector('img');
+  if (img.src) URL.revokeObjectURL(img.src);
+  if (f && f.type.startsWith('image/')) { img.src = URL.createObjectURL(f); zone.hidden = false; }
+  else { img.removeAttribute('src'); zone.hidden = true; }
 });
 
 $('form-ajout').addEventListener('submit', async ev => {
@@ -541,19 +752,37 @@ $('form-ajout').addEventListener('submit', async ev => {
   const lienTexte = String(f.get('lien') || '').trim();
   const lien = lienSur(lienTexte);
   if (lienTexte && !lien) { msg.textContent = 'Le lien ne semble pas valide.'; msg.classList.add('err'); return; }
+  const imageTexte = String(f.get('image') || '').trim();
+  const imageLien = lienSur(imageTexte);
+  if (imageTexte && !imageLien) { msg.textContent = 'Le lien de l’image ne semble pas valide.'; msg.classList.add('err'); return; }
+  const photo = ev.target.elements.photo.files && ev.target.elements.photo.files[0];
+  const bouton = ev.target.querySelector('button[type="submit"]');
+  bouton.disabled = true;
+  let image = imageLien || null;
+  if (photo) {
+    msg.textContent = 'Envoi de la photo…';
+    try { image = await envoyerPhoto(photo); }
+    catch (e) {
+      console.error(e);
+      bouton.disabled = false;
+      msg.textContent = (e && e.message && !e.statusCode) ? e.message : 'La photo n’a pas pu être envoyée. Réessayez, ou utilisez un lien d’image.';
+      msg.classList.add('err');
+      return;
+    }
+  }
   const ligne = {
     nom: nom,
     prix: prixTexte && isFinite(Number(prixTexte)) ? Number(prixTexte) : null,
     lien: lien || null,
     categorie: f.get('categorie'),
-    note: String(f.get('note') || '').trim() || null
+    note: String(f.get('note') || '').trim() || null,
+    image: image
   };
-  const bouton = ev.target.querySelector('button[type="submit"]');
-  bouton.disabled = true;
   const { error } = await sb.from('envies').insert(ligne);
   bouton.disabled = false;
-  if (error) { console.error(error); msg.textContent = 'L’envie n’a pas pu être ajoutée. Êtes-vous toujours connectée ?'; msg.classList.add('err'); return; }
-  ['nom', 'prix', 'lien', 'note'].forEach(k => { ev.target.elements[k].value = ''; });
+  if (error) { console.error(error); if (photo && image) await supprimerPhoto(image); msg.textContent = 'L’envie n’a pas pu être ajoutée. Êtes-vous toujours connectée ?'; msg.classList.add('err'); return; }
+  ['nom', 'prix', 'lien', 'note', 'image', 'photo'].forEach(k => { ev.target.elements[k].value = ''; });
+  $('apercu-ajout').hidden = true;
   msg.textContent = '« ' + nom + ' » a été ajouté à la liste.';
   ev.target.elements.nom.focus();
   await charger();
