@@ -1,0 +1,18 @@
+name: Reveil Supabase
+
+# Lit la liste deux fois par semaine pour que Supabase ne mette pas le projet en pause.
+# Simple lecture, comme un invite : rien n'est modifie.
+on:
+  schedule:
+    - cron: '17 8 * * 1,4'
+  workflow_dispatch:
+
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lire la liste
+        run: |
+          curl -sS -f -o /dev/null -w "Statut : %{http_code}\n" \
+            "https://ljpjrofwujmmrufznlye.supabase.co/rest/v1/envies?select=id&limit=1" \
+            -H "apikey: sb_publishable_-RWKeI29zC6Ld9EkSlpsgg_eo5p1s3z"
